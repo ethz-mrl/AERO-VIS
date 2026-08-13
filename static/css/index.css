@@ -287,6 +287,12 @@ body {
   align-items: center;
 }
 
+/* A split row directly after a caption is a second, separate figure block —
+   captions carry no bottom margin, so without this the two blocks touch. */
+.figure-caption + .split {
+  margin-top: 2.25rem;
+}
+
 /* Halves take the row's full height, so a .split-fill inside can push its last
    block to the bottom. */
 .split.is-stretch {

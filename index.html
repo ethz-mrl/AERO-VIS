@@ -270,6 +270,13 @@
           small-scale, VECtor is large-scale. Per-sequence numbers are in the paper.
         </p>
         <div class="split is-bottom">
+          <div class="split-side fig-columnwidth">
+            <img src="static/images/throughput.svg" loading="lazy" alt="Chart of time per iteration
+                 against processing rate. OKVIS2-SL at fixed rates of 10 to 50 Hz shows iteration
+                 times spanning roughly 19 to 84 milliseconds, with parts of every distribution
+                 falling in the slower-than-real-time region, and 4 of 18 sequences diverging at
+                 10 Hz. AERO-VIS follows the real-time boundary curve."/>
+          </div>
           <p class="figure-caption split-main" style="margin-top: 0;">
             Ablation of system throughput for 5 synchronous frequencies (OKVIS2-SuperLitE) versus
             asynchronous processing (AERO-VIS), both fully performance-optimized. Bars show the
@@ -278,13 +285,6 @@
             directly by the per-iteration compute time. Sequences whose ATE exceeds 10&nbsp;% of
             their length count as <i>diverged</i> (red) and are excluded from the timing statistics.
           </p>
-          <div class="split-side fig-columnwidth">
-            <img src="static/images/throughput.svg" loading="lazy" alt="Chart of time per iteration
-                 against processing rate. OKVIS2-SL at fixed rates of 10 to 50 Hz shows iteration
-                 times spanning roughly 19 to 84 milliseconds, with parts of every distribution
-                 falling in the slower-than-real-time region, and 4 of 18 sequences diverging at
-                 10 Hz. AERO-VIS follows the real-time boundary curve."/>
-          </div>
         </div>
 
         <!-- IV-C -->
