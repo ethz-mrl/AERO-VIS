@@ -131,8 +131,498 @@ body {
   background: #000000;
 }
 
-.eql-cntrb { 
+.eql-cntrb {
   font-size: smaller;
+}
+
+
+/* ---------------------------------------------------------------------------
+   BibTeX copy button
+   --------------------------------------------------------------------------- */
+
+.bibtex-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bibtex-header .title {
+  margin-bottom: 0;
+}
+
+.copy-bibtex-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.4em 0.9em;
+  font-size: 0.85rem;
+  font-family: inherit;
+  color: #363636;
+  background: #fff;
+  border: 1px solid #dbdbdb;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.copy-bibtex-btn:hover {
+  background: #f5f5f5;
+  border-color: #b5b5b5;
+}
+
+.copy-bibtex-btn.is-copied {
+  color: #257942;
+  border-color: #48c774;
+}
+
+
+/* ---------------------------------------------------------------------------
+   Layout: one content width for the whole page
+   ---------------------------------------------------------------------------
+   Every section body is `container is-max-desktop`, which Bulma resolves to
+   exactly 960px above a 1024px viewport. Text, charts, tables and captions all
+   fill that column, so every block shares one left and right edge.
+
+   Figures are the deliberate exception: they are sized in proportion to how
+   wide they are in the published paper, so they keep their relative sizes and
+   their internal text lands near the page's 16px body text. The paper's text
+   block measures 504pt wide (x 54..558 in the compiled PDF), so one paper
+   point maps to --fig-pt on screen. --fig-pt is a length, which makes
+   `calc(var(--fig-pt) * 244.8)` a valid length x number product.
+   --------------------------------------------------------------------------- */
+
+:root {
+  --content-w: 960px;                       /* = container is-max-desktop */
+  --fig-pt: calc(var(--content-w) / 504);   /* screen px per paper point */
+}
+
+
+/* ---------------------------------------------------------------------------
+   Paper results
+   --------------------------------------------------------------------------- */
+
+/* The rule above sets `width: fit-content`, so the box shrinks to its text and
+   the hero's has-text-centered cannot centre it — auto margins do. */
+.publication-venue {
+  margin: 0.6rem auto 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #52514e;
+}
+
+/* One or two sentences under a heading — the charts carry the detail. */
+.section-lead {
+  margin: 0 0 1.25rem;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: #363636;
+}
+
+.section-lead.has-text-centered {
+  margin-bottom: 2rem;
+}
+
+#results .title.is-4,
+#supplementary .title.is-4 {
+  margin-top: 3rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #e1e0d9;
+}
+
+#results > .hero-body > .container > .title.is-4:first-of-type {
+  margin-top: 1.5rem;
+}
+
+/* Each figure declares its paper inclusion width once, as --fig-w. That one
+   property then drives both placements: a figure standing alone in the column
+   (the image takes the width and centres), and a figure sitting in a .split row
+   (the flex item takes the width and the image fills it). */
+.fig-textwidth   { --fig-w: calc(var(--fig-pt) * 504);   }  /* 960px  system.svg */
+.fig-columnwidth { --fig-w: calc(var(--fig-pt) * 244.8); }  /* 466px  se_infer, throughput,
+                                                                     ls_traj, drone (a) */
+.fig-col-070     { --fig-w: calc(var(--fig-pt) * 171.4); }  /* 326px  hdr_example, paper size */
+.fig-col-045     { --fig-w: calc(var(--fig-pt) * 110.2); }  /* 210px  drone_hdr */
+.fig-col-051     { --fig-w: calc(var(--fig-pt) * 124.8); }  /* 238px  drone_hand */
+
+/* A deliberate exception to the paper-proportion rule. This figure comes from
+   the authors' response, not the paper, and its labels are set small (5.78pt);
+   at its 0.7-column size the three event panels are unreadable on screen. */
+.fig-hdr-large   { --fig-w: calc(var(--fig-pt) * 294);   }  /* 560px */
+
+.paper-figure {
+  width: 100%;
+  margin: 0;
+}
+
+/* One treatment for every paper image, whether it stands alone in the column
+   or sits in the side half of a .split row. */
+.paper-figure img,
+.split-side img {
+  display: block;
+  width: var(--fig-w, 100%);
+  margin: 0 auto;                       /* centre the image in the column */
+  max-width: 100%;                      /* narrow viewports beat the paper ratio */
+  height: auto;
+  background: #ffffff;
+  border: 1px solid #e1e0d9;
+  border-radius: 4px;
+}
+
+/* ---- two-column composition inside the content column --------------------
+   Charts or prose on one side, the paper figure on the other. The row itself
+   is still the full 960px column, so the page keeps one left and right edge.
+   Items wrap to their own line before they shrink, so a figure never loses its
+   paper proportion just because the viewport narrowed. */
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.split.is-vcentered {
+  align-items: center;
+}
+
+/* Halves take the row's full height, so a .split-fill inside can push its last
+   block to the bottom. */
+.split.is-stretch {
+  align-items: stretch;
+}
+
+/* Last block of the row sits on the row's baseline. */
+.split.is-bottom {
+  align-items: flex-end;
+}
+
+/* Spreads a half's children so the first sits at the top and the last at the
+   bottom of the row. This is what makes two columns of unequal natural height
+   finish on the same line without hard-coding a height for either. */
+.split-fill {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.split > .split-main {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.split > .split-side {
+  flex: 0 0 var(--fig-w, auto);
+  max-width: 100%;
+}
+
+/* Inside a split the flex item already carries the width. */
+.split > .split-side img,
+.split > .split-side .fig-group {
+  width: 100%;
+}
+
+/* Stacked chart panels in the left half of a split. */
+.split-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Paper Fig. 1: panel (a) across the column, then (b) and (c) side by side
+   beneath it at 0.45 and 0.51 of it — the arrangement as published. These two
+   panels are narrow enough that their short sub-captions belong to the panel
+   rather than the column, so here the figure does carry the width. */
+.fig-group {
+  width: var(--fig-w);
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.fig-group-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+/* Pin the two panels to their paper widths. Left to `width: auto` a flex item
+   sizes to max-content, and the sub-caption's unwrapped length is wider than
+   the panel, which pushes the pair onto separate rows. */
+.fig-group-row > .paper-figure {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.fig-group-row > .paper-figure[class*="fig-col-"] { width: var(--fig-w); }
+
+/* Two panels side by side (AUC + inference time), stacking on narrow screens. */
+.viz-duo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.viz-duo > .viz-chart {
+  flex: 1 1 24rem;
+  min-width: 0;
+}
+
+.viz-duo > .viz-chart-narrow {
+  flex: 0 1 20rem;
+}
+
+/* One panel per dataset; falls to fewer columns as the viewport narrows.
+   17rem + a 1rem gap keeps all three across at the 960px column
+   ((960 - 32) / 3 = 309px) with room to spare. */
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+.viz-panel {
+  min-width: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Supplementary material: HDR analysis
+   --------------------------------------------------------------------------- */
+
+.supp-subsection + .supp-subsection {
+  margin-top: 1rem;
+}
+
+
+.figure-caption {
+  margin-top: 0.85rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #52514e;
+}
+
+/* The table's caption belongs below it, like every other caption on the page. */
+.hdr-table caption {
+  caption-side: bottom;
+  margin-top: 0.6rem;
+  text-align: left;
+}
+
+.hdr-table td,
+.hdr-table th {
+  vertical-align: middle;
+}
+
+.hdr-table .is-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ---------------------------------------------------------------------------
+   Supplementary material: design space search
+   --------------------------------------------------------------------------- */
+
+.viz-figure {
+  background: #ffffff;
+  border: 1px solid #e1e0d9;
+  border-radius: 6px;
+  padding: 1rem 1rem 0.75rem;
+}
+
+.viz-chart {
+  width: 100%;
+}
+
+.viz-chart svg {
+  display: block;
+  touch-action: pan-y;
+}
+
+.viz-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  justify-content: center;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  color: #52514e;
+}
+
+.viz-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.viz-tooltip {
+  position: fixed;
+  z-index: 60;
+  max-width: 22rem;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #52514e;
+  background: #ffffff;
+  border: 1px solid #e1e0d9;
+  border-radius: 5px;
+  box-shadow: 0 4px 14px rgba(11, 11, 11, 0.12);
+  pointer-events: none;
+}
+
+.viz-tooltip[hidden] {
+  display: none;
+}
+
+.viz-tip-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45em;
+}
+
+.viz-tip-head strong {
+  font-size: 1.05rem;
+  color: #0b0b0b;
+}
+
+.viz-tip-name {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: 0.15rem;
+  font-weight: 600;
+  color: #0b0b0b;
+}
+
+.viz-tip-row {
+  margin-top: 0.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- the table ------------------------------------------------------------ */
+
+.search-table {
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.search-table th {
+  font-size: 0.72rem;
+  line-height: 1.25;
+  font-weight: 600;
+  color: #52514e;
+  vertical-align: bottom;
+}
+
+.search-table th.is-sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.search-table th.is-sortable:hover,
+.search-table th.is-sortable:focus-visible {
+  color: #0b0b0b;
+  background: #f5f5f5;
+}
+
+.search-table th.is-sorted {
+  color: #0b0b0b;
+}
+
+.search-table .sort-caret {
+  font-size: 0.65rem;
+}
+
+.search-table td.is-num,
+.search-table th.is-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keeps the "Ne" and "Delta-t" subscripts from opening up the line they sit on. */
+.search-table sub,
+.figure-caption sub,
+.section-lead sub {
+  line-height: 0;
+}
+
+/* Inline colour keys in the table note. */
+.swatch {
+  padding: 0 0.25em;
+  border-radius: 2px;
+}
+
+.swatch-a { background: #ffe1a8; }
+.swatch-b { background: #a8d8ff; }
+.swatch-c { background: #c6f2c0; }
+
+.search-table td.is-wide {
+  font-size: 0.74rem;
+  color: #52514e;
+}
+
+.search-table tr.is-tagged td {
+  background: var(--tag-bg);
+}
+
+.search-table tr.tag-superevent { --tag-bg: #ffe1a8; }
+.search-table tr.tag-superevent-plus { --tag-bg: #a8d8ff; }
+.search-table tr.tag-superlite { --tag-bg: #c6f2c0; }
+
+/* Hover and cross-highlight must beat Bulma's own is-hoverable rule and the
+   tagged-row tint, hence the specificity here. */
+.search-table.is-hoverable tbody tr:hover td,
+.search-table.is-hoverable tbody tr.is-hovered td {
+  background: #eceae2;
+}
+
+.search-table tr.is-hovered td:first-child {
+  box-shadow: inset 3px 0 0 #0b0b0b;
+}
+
+.row-chip {
+  display: inline-block;
+  margin-left: 0.45em;
+  padding: 0 0.4em;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #0b0b0b;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 3px;
+}
+
+.backbone-table {
+  font-size: 0.75rem;
+}
+
+.backbone-table th {
+  font-size: 0.72rem;
+  color: #52514e;
+}
+
+.backbone-table td.is-arch {
+  color: #52514e;
+  line-height: 1.45;
+}
+
+.backbone-table code {
+  font-size: 0.75rem;
+  background: #f2f1ec;
+}
+
+.table-note {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: #52514e;
+}
+
+@media screen and (max-width: 768px) {
+  .search-table { font-size: 0.72rem; }
 }
 
 

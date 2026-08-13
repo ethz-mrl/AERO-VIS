@@ -9,7 +9,7 @@
   <meta property="og:description" content="Asynchronous Event-based Real-time Onboard Visual-Inertial SLAM"/>
   <meta property="og:url" content="https://ethz-mrl.github.io/AERO-VIS/"/>
   <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
-  <meta property="og:image" content="static/images/thumbnail.png" />
+  <meta property="og:image" content="static/images/thumbnail.jpg" />
   <meta property="og:image:width" content="1920"/>
   <meta property="og:image:height" content="1080"/>
 
@@ -27,7 +27,7 @@
   <meta name="twitter:title" content="AERO-VIS Project Page">
   <meta name="twitter:description" content="Asynchronous Event-based Real-time Onboard Visual-Inertial SLAM">
   <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
-  <meta name="twitter:image" content="static/images/thumbnail.png">
+  <meta name="twitter:image" content="static/images/thumbnail.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <!-- Keywords for your paper to be indexed by-->
   <meta name="keywords" content="event camera, SLAM, stereo VI-SLAM, event SLAM, stereo event SLAM, UAV, drone, robotics, keypoints, detection, description, pose estimation, computer vision">
@@ -53,6 +53,11 @@
   <script src="static/js/bulma-carousel.min.js"></script>
   <script src="static/js/bulma-slider.min.js"></script>
   <script src="static/js/index.js"></script>
+  <script defer src="static/js/chart_utils.js"></script>
+  <script defer src="static/js/search_data.js"></script>
+  <script defer src="static/js/search.js"></script>
+  <script defer src="static/js/results_data.js"></script>
+  <script defer src="static/js/results.js"></script>
 </head>
 <body>
 
@@ -70,7 +75,7 @@
               <span class="author-block">
                 <a href="https://www.linkedin.com/in/sebasti%C3%A1n-barbas-laina-9529701aa/" target="_blank">Sebastián Barbas Laina</a>,</span>
               <span class="author-block">
-                <a href="/https://www.linkedin.com/in/simonboche/" target="_blank">Simon Boche</a>,</span>
+                <a href="https://www.linkedin.com/in/simonboche/" target="_blank">Simon Boche</a>,</span>
               <span class="author-block">
                 <a href="https://www.linkedin.com/in/leonard-freissmuth/" target="_blank">Leonard Freißmuth</a>,</span>
               <span class="author-block">
@@ -85,7 +90,12 @@
                   (<a href="https://mrl.ethz.ch/" target="_blank">ETH Zürich</a> &
                   <a href="https://srl.cit.tum.de/" target="_blank">Technical University of Munich</a>), 
                   <a href="https://mcml.ai/" target="_blank">Munich Center for Machine Learning</a>
-                </small><br>
+                </small>
+              </span>
+            </div>
+
+            <div class="publication-venue">
+              IEEE Robotics and Automation Letters (RA-L), 2026
             </div>
 
             <!-- <div class="is-size-5 publication-authors">
@@ -135,48 +145,367 @@
     </div>
   </section>
 
-  <!-- Paper abstract -->
-  <!-- <section class="section hero is-light">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-normal">
-          <h2 class="title is-3">Abstract</h2>
-          <div class="content has-text-justified">
-            <p>
-              
-            </p>
-          </div>
-            <div class="item">
-              <img src="static/images/system.svg" alt="AERO-VIS System Diagram"/>
-              <h2 class="subtitle has-text-centered">
-                
-              </h2>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section> -->
-  <!-- End paper abstract -->
-
   <!-- Youtube video -->
-  <section class="hero is-small">
+  <section class="hero is-small is-light">
     <div class="hero-body">
-      <div class="container">
+      <div class="container is-max-desktop">
         <!-- Paper video. -->
         <h2 class="title is-3 has-text-centered">Video Presentation & Real-World Experiments</h2>
-        <div class="columns is-centered has-text-centered">
-          <div class="column is-four-fifths">
-            
-            <div class="publication-video">
-              <!-- Youtube embed code here -->
-              <iframe src="https://www.youtube.com/embed/gM7SNVuPbXg?autohide=1&modestbranding=1&rel=0&showinfo=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-            </div>
-          </div>
+        <div class="publication-video">
+          <!-- Youtube embed code here -->
+          <iframe src="https://www.youtube.com/embed/gM7SNVuPbXg?autohide=1&modestbranding=1&rel=0&showinfo=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
         </div>
       </div>
     </div>
   </section>
   <!-- End youtube video -->
+
+  <!-- Paper abstract -->
+  <section class="hero is-small">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            The robustness of event cameras to high dynamic range and motion blur holds the
+            potential to improve visual odometry systems in challenging environments. Although
+            their high temporal resolution does not require synchronous processing, most
+            event-based odometry methods still run at fixed rates, which simplifies system design
+            but restricts latency and throughput. In this work, we present AERO-VIS, a stereo
+            event-inertial SLAM system with an integrated, data-driven, robust, and
+            performance-optimized keypoint detector. By decoupling event preprocessing from state
+            estimation, our architecture operates asynchronously at the maximum rate supported by
+            available hardware, dynamically adapting to downstream runtime demands and ensuring
+            low-latency, real-time performance. When deploying AERO-VIS on a UAV, we achieve
+            unprecedented accuracy in onboard event-based SLAM. These unique characteristics
+            enable us to present the first purely event-based inertial SLAM system that
+            demonstrates closed-loop UAV control and large-scale state estimation while relying
+            solely on onboard compute.
+          </p>
+        </div>
+        <figure class="paper-figure fig-textwidth">
+          <img src="static/images/system.svg" alt="AERO-VIS system diagram. Stereo event streams
+                and IMU data enter event preprocessing, which performs event retrieval, internal
+                event buffer updates and MCTS updates on the GPU into a shared MCTS buffer. The
+                OKVIS2-SuperEvent+/SuperLitE frontend freezes that buffer for inference, then runs
+                event keypoint detection, keypoint matching and loop closure detection. The backend
+                performs factor graph optimization and posegraph construction, and a detected loop
+                closure triggers a detached full graph optimization."/>
+          <figcaption class="figure-caption">
+            Stereo event and IMU data are preprocessed through time synchronization and
+            high-frequency MCTS calculation in a shared buffer. The frontend processes this buffer
+            asynchronously, freezing it for SuperLitE inference directly after completing the
+            previous iteration's keypoint matching and loop closure detection. The backend
+            optimizes the factor graph of recent sensor observations and constructs the posegraph on
+            every new keyframe. If a loop closure is detected, a detached thread is initiated to
+            re-optimize the global pose graph in the background.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <!-- End paper abstract -->
+
+  <!-- Paper results -->
+  <section class="hero is-small is-light" id="results">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Results</h2>
+
+        <!-- IV-A -->
+        <h3 class="title is-4" id="results-keypoints">Keypoint Detection &amp; Description</h3>
+        <p class="section-lead">
+          SuperEvent+ raises AUC@10° by 18.7&nbsp;% over the SuperEvent baseline through our refined
+          MCTS formulation, while SuperLitE keeps a 15.0&nbsp;% gain at
+          <b>10.5&times; lower inference latency</b>.
+        </p>
+        <div class="split is-stretch">
+          <figure class="split-main split-fill">
+            <div class="viz-legend" id="chart-pose-legend"></div>
+            <div class="split-stack">
+              <div class="viz-chart" id="chart-pose-ecd"></div>
+              <div class="viz-chart" id="chart-pose-eds"></div>
+              <div class="viz-chart" id="chart-pose-infer"></div>
+            </div>
+            <figcaption class="figure-caption">
+              Relative pose estimation area-under-curve on the Event Camera Dataset (ECD) and the
+              Event-aided Direct Sparse Odometry dataset (EDS), both on the same scale, and inference
+              time of the captured CUDA graph of the TensorRT-compiled models at 16-bit
+              floating-point precision and 240&nbsp;&times;&nbsp;400 pixels input resolution on an
+              NVIDIA Jetson Orin NX.
+            </figcaption>
+          </figure>
+          <figure class="split-side split-fill fig-columnwidth">
+            <img src="static/images/se_infer.webp" loading="lazy" alt="Two samples of the boxes_6dof
+                 sequence of ECD under slow and fast scene motion. The fixed-time-window channels of
+                 SuperEvent look very different between the two samples and yield few correct
+                 matches under fast motion, while the fixed-event-count channels of SuperEvent+ and
+                 SuperLitE look similar across both samples and yield many correct matches covering
+                 a larger area."/>
+            <figcaption class="figure-caption">
+              Two samples of the <i>boxes_6dof</i> sequence of ECD: one channel-pair with positive
+              (red) and negative (blue) polarity for MCTS<sub>Δt</sub> (fixed time windows) and
+              MCTS<sub>N<sub>e</sub></sub> (fixed event counts), plus the matches predicted by each
+              model. Green matches have a reprojection error below 5&nbsp;pixels against
+              ground-truth poses; yellow matches are outliers.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- IV-B -->
+        <h3 class="title is-4" id="results-benchmark">Benchmark Evaluation</h3>
+        <p class="section-lead">
+          AERO-VIS is the <b>only evaluated system capable of reliable onboard state estimation</b>,
+          and on most sequences its real-time Jetson results beat both baselines' unconstrained
+          desktop runs.
+        </p>
+        <figure class="viz-figure">
+          <div class="viz-legend" id="chart-benchmark-legend"></div>
+          <div class="viz-grid" id="chart-benchmark"></div>
+        </figure>
+        <p class="figure-caption">
+          Arithmetic mean of the per-sequence RMS absolute trajectory error, each sequence itself the
+          median of 5 runs. ESVO2 is omitted where it diverged or crashed on at least one sequence of
+          a dataset. Note the differing axis scale per dataset: rpg-stereo and TUM-VIE are
+          small-scale, VECtor is large-scale. Per-sequence numbers are in the paper.
+        </p>
+        <div class="split is-bottom">
+          <p class="figure-caption split-main" style="margin-top: 0;">
+            Ablation of system throughput for 5 synchronous frequencies (OKVIS2-SuperLitE) versus
+            asynchronous processing (AERO-VIS), both fully performance-optimized. Bars show the
+            1st–99th percentiles of iteration time across all evaluation sequences; dots mark the
+            mean. AERO-VIS runs continuously at the real-time boundary, since its rate is set
+            directly by the per-iteration compute time. Sequences whose ATE exceeds 10&nbsp;% of
+            their length count as <i>diverged</i> (red) and are excluded from the timing statistics.
+          </p>
+          <div class="split-side fig-columnwidth">
+            <img src="static/images/throughput.svg" loading="lazy" alt="Chart of time per iteration
+                 against processing rate. OKVIS2-SL at fixed rates of 10 to 50 Hz shows iteration
+                 times spanning roughly 19 to 84 milliseconds, with parts of every distribution
+                 falling in the slower-than-real-time region, and 4 of 18 sequences diverging at
+                 10 Hz. AERO-VIS follows the real-time boundary curve."/>
+          </div>
+        </div>
+
+        <!-- IV-C -->
+        <h3 class="title is-4" id="results-uav">UAV Onboard Estimation</h3>
+        <p class="section-lead">
+          Onboard a custom UAV with a Jetson Orin NX and two Prophesee EVK4 cameras: frame-based
+          OKVIS2 wins under normal light, but <b>fails in HDR — crashing the drone</b> — and
+          AERO-VIS cuts the error by 90&nbsp;% under aggressive motion.
+        </p>
+        <div class="split">
+          <figure class="split-main">
+            <div class="viz-legend" id="chart-drone-legend"></div>
+            <div class="viz-chart" id="chart-drone"></div>
+            <figcaption class="figure-caption">
+              RMS absolute trajectory error against motion-capture ground truth. The baseline is the
+              original frame-based OKVIS2 on an Intel RealSense 455 at
+              480&nbsp;&times;&nbsp;640&nbsp;pixels. In the HDR experiment OKVIS2 failed outright —
+              the drone crashed into the wall after five rotations.
+            </figcaption>
+          </figure>
+          <!-- Paper Fig. 1, in its published arrangement: (a) across the group,
+               (b) and (c) side by side beneath it at 0.45 and 0.51 of it. The
+               chart's group labels repeat these letters, which is what pairs
+               each pair of bars with its panel. -->
+          <figure class="fig-group split-side fig-columnwidth">
+            <figure class="paper-figure fig-columnwidth">
+              <img src="static/images/drone_8.webp" loading="lazy" alt="Estimated and ground-truth
+                   trajectories of a figure-eight flight, coloured by error, with an inset photo of
+                   the UAV in flight."/>
+              <figcaption class="figure-caption">
+                (a) Closed-loop control under normal conditions.
+              </figcaption>
+            </figure>
+            <div class="fig-group-row">
+              <figure class="paper-figure fig-col-045">
+                <img src="static/images/drone_hdr.webp" loading="lazy" alt="Estimated and
+                     ground-truth trajectories of in-place rotations in HDR, with an inset photo of
+                     the UAV in a darkened room."/>
+                <figcaption class="figure-caption">
+                  (b) HDR, where frame-based OKVIS2 fails.
+                </figcaption>
+              </figure>
+              <figure class="paper-figure fig-col-051">
+                <img src="static/images/drone_hand.webp" loading="lazy" alt="Estimated and
+                     ground-truth trajectories of aggressive handheld motion, with an inset photo
+                     of the UAV being shaken by hand."/>
+                <figcaption class="figure-caption">
+                  (c) Handheld, up to 3&nbsp;m/s and 270&nbsp;°/s.
+                </figcaption>
+              </figure>
+            </div>
+            <figcaption class="figure-caption">
+              Trajectories estimated by AERO-VIS onboard the UAV, coloured by absolute position
+              error.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- IV-D -->
+        <h3 class="title is-4" id="results-largescale">Large-scale Real-world Loop</h3>
+        <div class="split">
+          <p class="section-lead split-main">
+            A 2&nbsp;km urban walk in 20&nbsp;min, estimated entirely onboard; loop closure corrects
+            a drift of <b>1.8&nbsp;%</b> of the traversed distance. The route runs through
+            varying lighting (sun, shade, artificial light) and dynamic entities — cars,
+            pedestrians, bicycles. Without ground truth, the accuracy shows in how closely the
+            estimate follows the street layout. The initial pose was manually aligned with the map.
+          </p>
+          <div class="split-side fig-columnwidth">
+            <img src="static/images/ls_traj.webp" loading="lazy" alt="Estimated trajectory of a
+                 2 km urban walk overlaid on a satellite image. The loop-closed estimate follows
+                 the street layout closely and returns to its start; the estimate without loop
+                 closure drifts visibly away from it."/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End paper results -->
+
+  <!-- Supplementary results -->
+  <section class="hero is-small" id="supplementary">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Supplementary Results</h2>
+
+        <!-- HDR robustness -->
+        <div id="hdr" class="supp-subsection">
+          <h3 class="title is-4">HDR Robustness</h3>
+          <div class="split is-stretch">
+            <div class="split-main split-fill">
+              <p class="section-lead">
+                High dynamic range is one of the defining advantages of event cameras, and our
+                Multi-Channel Time Surface reformulation preserves it. Among the EDS evaluation
+                sequences, one is recorded explicitly for HDR testing — <i>ziggy_and_fuzz_hdr</i> —
+                and on it both <b>SuperEvent+</b> and <b>SuperLitE</b> improve over the SuperEvent
+                baseline by the same margin as on the remaining sequences. The qualitative example 
+                on the right illustrates the increased robustness to HDR compared to frame cameras.
+              </p>
+              <table class="table is-narrow is-fullwidth hdr-table">
+                <caption class="figure-caption">
+                  Area-under-curve (AUC) of relative pose estimation on the
+                  <i>ziggy_and_fuzz_hdr</i> sequence of the EDS dataset. <b>Bold</b> marks the best
+                  and <u>underline</u> the second best result per column. Both of our variants gain
+                  roughly 5 AUC points at every error threshold over the SuperEvent baseline,
+                  confirming that the event-inherent robustness to HDR is preserved by the MCTS
+                  reformulation.
+                </caption>
+                <thead>
+                  <tr>
+                    <th rowspan="2" style="vertical-align: bottom;">Method</th>
+                    <th colspan="3" class="has-text-centered">EDS: AUC [%]</th>
+                  </tr>
+                  <tr>
+                    <th class="is-num">@5°</th>
+                    <th class="is-num">@10°</th>
+                    <th class="is-num">@20°</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>SuperEvent</td>
+                    <td class="is-num">27.4</td>
+                    <td class="is-num">39.9</td>
+                    <td class="is-num">50.8</td>
+                  </tr>
+                  <tr>
+                    <td><b>SuperEvent+ (ours)</b></td>
+                    <td class="is-num"><b>31.3</b></td>
+                    <td class="is-num"><u>45.0</u></td>
+                    <td class="is-num"><u>57.6</u></td>
+                  </tr>
+                  <tr>
+                    <td><b>SuperLitE (ours)</b></td>
+                    <td class="is-num"><u>31.2</u></td>
+                    <td class="is-num"><b>45.3</b></td>
+                    <td class="is-num"><b>58.3</b></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <figure class="split-side fig-hdr-large">
+              <a href="static/images/hdr_example.webp" target="_blank">
+                <img src="static/images/hdr_example.webp" loading="lazy"
+                     alt="Three stacked panels of the varying_robust sequence of ViViD++. Top: SuperPoint and SuperGlue on standard frames — the frames are almost entirely black and only a single match is found. Middle and bottom: SuperEvent+ and SuperLitE on the event stream, both producing keypoints distributed across the whole image plane and hundreds of consistent matches."/>
+              </a>
+              <figcaption class="figure-caption">
+                Two samples of the <i>varying_robust</i> sequence of the ViViD++ dataset. The light
+                has just been turned off, rendering the frames severely underexposed and preventing
+                frame-based pose estimation due to insufficient matching features. Our event-based
+                SuperEvent+ and SuperLitE variants still predict well-distributed keypoints across
+                the image plane. Due to the absence of ground-truth poses for this sequence, a
+                quantitative classification of inliers and outliers is not possible; however, the
+                matching patterns remain qualitatively consistent.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+        <!-- End HDR robustness -->
+
+        <!-- Design space search -->
+        <div id="search" class="supp-subsection">
+          <h3 class="title is-4">Design Space Search</h3>
+          <div class="content has-text-justified">
+            <p>
+              SuperLitE is the outcome of a search over the MCTS formulation, the backbone
+              architecture, the number of MCTS channels and the descriptor dimensionality.
+              We additionally investigated how to reduce operations at large spatial
+              resolutions (the early layers), which are the primary computational bottleneck
+              in the VGG backbones. <b>SuperEvent+</b> achieves the best overall accuracy,
+              while <b>SuperLitE</b> offers the best accuracy/latency trade-off; reducing the
+              channel count, descriptor dimension or network depth any further degrades
+              prediction accuracy significantly. All 39 evaluated configurations are published
+              here, since the full table did not fit within the page limit of the manuscript.
+            </p>
+          </div>
+
+          <figure class="viz-figure">
+            <div class="viz-chart" id="search-chart"></div>
+            <div class="viz-legend" id="search-chart-legend"></div>
+          </figure>
+          <p class="figure-caption">
+            Every evaluated configuration, plotted as inference latency against relative pose
+            estimation accuracy. The fixed-event-count formulation dominates the fixed-time-window
+            formulation across the whole latency range. SuperLitE sits on the Pareto frontier at
+            the knee: it is <b>10.5&times; faster</b> than SuperEvent while still improving
+            AUC@10° by 7.4&nbsp;%. Hover a point for the full configuration.
+          </p>
+
+          <div class="table-container" style="margin-top: 2rem;">
+            <div id="search-table"></div>
+          </div>
+          <p class="table-note">
+            Click a column header to sort; click it again to reverse, and a third time to restore
+            the original ordering. Relative pose estimation AUC is reported at error thresholds of
+            5°/10°/20°. Inference times of the captured CUDA graph of the TensorRT-compiled models
+            with 16-bit floating-point precision and 240&nbsp;&times;&nbsp;400 pixels input
+            resolution are measured on an NVIDIA Jetson Orin NX. ΔAUC@10° and ΔLatency are computed
+            relative to SuperEvent (first row, <span class="swatch swatch-a">orange</span>).
+            Rows in <span class="swatch swatch-b">blue</span> and
+            <span class="swatch swatch-c">green</span> are <i>SuperEvent+</i> and
+            <i>SuperLitE</i>. <b>Bold</b> marks the best and <u>underline</u> the second best
+            result per column.
+          </p>
+
+          <h4 class="title is-6" style="margin-top: 2.5rem;">Backbone architectures</h4>
+          <p class="table-note" style="margin-top: 0;">
+            <i>C</i> denotes the number of input event/MCTS channels. VGG(<i>a</i>→<i>b</i>)
+            denotes a VGG-block consisting of a 3&times;3 convolution from <i>a</i> to <i>b</i>
+            channels, batch normalization and a ReLU activation; P denotes 2&times;2
+            maximum-pooling.
+          </p>
+          <div class="table-container">
+            <div id="search-legend"></div>
+          </div>
+        </div>
+        <!-- End design space search -->
+      </div>
+    </div>
+  </section>
+  <!-- End supplementary results -->
 
   <!-- Paper poster -->
   <!-- <section class="hero is-small is-light">
@@ -200,30 +529,24 @@
             <span class="copy-text">Copy</span>
           </button>
         </div>
-        <pre id="bibtex-code"><code>@misc{burkhardt2026aerovis,
-      title={{AERO-VIS}: Asynchronous Event-based Real-time Onboard Visual-Inertial {SLAM}}, 
-      author={Yannick Burkhardt and Sebastián Barbas Laina and Simon Boche and Leonard Freißmuth and Stefan Leutenegger},
-      year={2026},
-      url={https://arxiv.org/abs/2605.07885}
+        <pre id="bibtex-code"><code>@article{burkhardt2026aerovis,
+      title={{AERO-VIS}: Asynchronous Event-based Real-time Onboard Visual-Inertial {SLAM}},
+      author={Burkhardt, Yannick and Barbas Laina, Sebasti\'an and Boche, Simon and Frei{\ss}muth, Leonard and Leutenegger, Stefan},
+      journal={IEEE Robotics and Automation Letters},
+      year={2026}
   }</code></pre>
       </div>
   </section>
   <!--End BibTex citation -->
 
   <footer class="footer">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="content">
-
-            <p>
-              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-              You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-              Commons Attribution-ShareAlike 4.0 International License</a>.
-            </p>
-
-          </div>
-        </div>
+    <div class="container is-max-desktop">
+      <div class="content">
+        <p>
+        This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+        You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+        Commons Attribution-ShareAlike 4.0 International License</a>.
+        </p>
       </div>
     </div>
   </footer>
@@ -242,6 +565,23 @@
     }
   
     window.addEventListener("message", receiveMessage, false);
+  </script>
+
+  <script>
+    // Copy button on the BibTeX block.
+    function copyBibTeX() {
+      const btn = document.querySelector(".copy-bibtex-btn");
+      const label = btn.querySelector(".copy-text");
+      const code = document.getElementById("bibtex-code").textContent;
+      navigator.clipboard.writeText(code).then(function () {
+        btn.classList.add("is-copied");
+        label.textContent = "Copied";
+        setTimeout(function () {
+          btn.classList.remove("is-copied");
+          label.textContent = "Copy";
+        }, 1600);
+      });
+    }
   </script>
 
   <script>
