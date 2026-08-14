@@ -137,6 +137,29 @@ body {
 
 
 /* ---------------------------------------------------------------------------
+   BibTeX section
+   ---------------------------------------------------------------------------
+   Continues the page's white/gray section alternation: ... supplementary
+   (white), BibTeX (gray), footer (white). Bulma's default `pre` background is
+   #f5f5f5 — the very same gray — so the reference block has to flip to white
+   or it would disappear into the section. */
+
+#BibTeX {
+  background-color: #f5f5f5;
+}
+
+#BibTeX pre {
+  background-color: #ffffff;
+  border: 1px solid #e1e0d9;
+  border-radius: 4px;
+}
+
+.footer {
+  background-color: #ffffff;
+}
+
+
+/* ---------------------------------------------------------------------------
    BibTeX copy button
    --------------------------------------------------------------------------- */
 
@@ -231,6 +254,16 @@ body {
   border-bottom: 1px solid #e1e0d9;
 }
 
+/* Inside a <summary> the row itself carries the rule and the spacing. Scoped
+   under #supplementary so it outranks `#supplementary .title.is-4` above —
+   otherwise the heading keeps its own border and the row draws a second one. */
+#supplementary .supp-details > summary .title.is-4 {
+  margin: 0;
+  padding: 0;
+  border-bottom: 0;
+  flex: 1 1 auto;
+}
+
 #results > .hero-body > .container > .title.is-4:first-of-type {
   margin-top: 1.5rem;
 }
@@ -261,6 +294,10 @@ body {
 .paper-figure img,
 .split-side img {
   display: block;
+  /* The page's box-sizing is content-box, so without this the 1px border sits
+     outside the declared width and every figure renders 2px wide of its paper
+     proportion. */
+  box-sizing: border-box;
   width: var(--fig-w, 100%);
   margin: 0 auto;                       /* centre the image in the column */
   max-width: 100%;                      /* narrow viewports beat the paper ratio */
@@ -400,6 +437,69 @@ body {
 
 .supp-subsection + .supp-subsection {
   margin-top: 1rem;
+}
+
+/* ---- collapsible supplementary subsections -------------------------------
+   Native <details>, so the toggle works without JavaScript and stays
+   keyboard- and screen-reader-accessible. The heading lives inside the
+   <summary>, which becomes the clickable row. */
+.supp-details > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  cursor: pointer;
+  margin-top: 3rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #e1e0d9;
+  list-style: none;                     /* Firefox default triangle */
+}
+
+.supp-details > summary::-webkit-details-marker {
+  display: none;                        /* Safari default triangle */
+}
+
+.supp-details > summary::marker {
+  content: "";
+}
+
+.supp-details > summary:hover .title,
+.supp-details > summary:focus-visible .title {
+  color: hsl(204, 86%, 43%);
+}
+
+.supp-chevron {
+  flex: 0 0 auto;
+  width: 0.55em;
+  height: 0.55em;
+  border-right: 2px solid #52514e;
+  border-bottom: 2px solid #52514e;
+  transform: rotate(-45deg);            /* points right when collapsed */
+  transition: transform 0.15s ease;
+}
+
+.supp-details[open] > summary .supp-chevron {
+  transform: rotate(45deg);             /* points down when expanded */
+}
+
+/* Label swaps purely in CSS — no JS needed to keep it in sync. */
+.supp-hint {
+  flex: 0 0 auto;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #52514e;
+}
+
+.supp-hint::after {
+  content: "Show";
+}
+
+.supp-details[open] > summary .supp-hint::after {
+  content: "Hide";
+}
+
+/* First block inside an expanded subsection needs room below the rule. */
+.supp-details[open] > summary {
+  margin-bottom: 1.25rem;
 }
 
 

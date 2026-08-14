@@ -58,6 +58,7 @@
   <script defer src="static/js/search.js"></script>
   <script defer src="static/js/results_data.js"></script>
   <script defer src="static/js/results.js"></script>
+  <script defer src="static/js/supplementary.js"></script>
 </head>
 <body>
 
@@ -112,6 +113,17 @@
                       <i class="fas fa-file-pdf"></i>
                     </span>
                     <span>Paper</span>
+                  </a>
+                </span>
+
+                <!-- Supplementary results: jumps to the section and expands it -->
+                <span class="link-block">
+                  <a href="#supplementary" data-supp-link
+                  class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fas fa-chart-bar"></i>
+                    </span>
+                    <span>Supplementary</span>
                   </a>
                 </span>
 
@@ -269,23 +281,6 @@
           a dataset. Note the differing axis scale per dataset: rpg-stereo and TUM-VIE are
           small-scale, VECtor is large-scale. Per-sequence numbers are in the paper.
         </p>
-        <div class="split is-bottom">
-          <div class="split-side fig-columnwidth">
-            <img src="static/images/throughput.svg" loading="lazy" alt="Chart of time per iteration
-                 against processing rate. OKVIS2-SL at fixed rates of 10 to 50 Hz shows iteration
-                 times spanning roughly 19 to 84 milliseconds, with parts of every distribution
-                 falling in the slower-than-real-time region, and 4 of 18 sequences diverging at
-                 10 Hz. AERO-VIS follows the real-time boundary curve."/>
-          </div>
-          <p class="figure-caption split-main" style="margin-top: 0;">
-            Ablation of system throughput for 5 synchronous frequencies (OKVIS2-SuperLitE) versus
-            asynchronous processing (AERO-VIS), both fully performance-optimized. Bars show the
-            1st–99th percentiles of iteration time across all evaluation sequences; dots mark the
-            mean. AERO-VIS runs continuously at the real-time boundary, since its rate is set
-            directly by the per-iteration compute time. Sequences whose ATE exceeds 10&nbsp;% of
-            their length count as <i>diverged</i> (red) and are excluded from the timing statistics.
-          </p>
-        </div>
 
         <!-- IV-C -->
         <h3 class="title is-4" id="results-uav">UAV Onboard Estimation</h3>
@@ -346,6 +341,12 @@
         <!-- IV-D -->
         <h3 class="title is-4" id="results-largescale">Large-scale Real-world Loop</h3>
         <div class="split">
+          <div class="split-side fig-columnwidth">
+            <img src="static/images/ls_traj.webp" loading="lazy" alt="Estimated trajectory of a
+                 2 km urban walk overlaid on a satellite image. The loop-closed estimate follows
+                 the street layout closely and returns to its start; the estimate without loop
+                 closure drifts visibly away from it."/>
+          </div>
           <p class="section-lead split-main">
             A 2&nbsp;km urban walk in 20&nbsp;min, estimated entirely onboard; loop closure corrects
             a drift of <b>1.8&nbsp;%</b> of the traversed distance. The route runs through
@@ -353,12 +354,6 @@
             pedestrians, bicycles. Without ground truth, the accuracy shows in how closely the
             estimate follows the street layout. The initial pose was manually aligned with the map.
           </p>
-          <div class="split-side fig-columnwidth">
-            <img src="static/images/ls_traj.webp" loading="lazy" alt="Estimated trajectory of a
-                 2 km urban walk overlaid on a satellite image. The loop-closed estimate follows
-                 the street layout closely and returns to its start; the estimate without loop
-                 closure drifts visibly away from it."/>
-          </div>
         </div>
       </div>
     </div>
@@ -372,8 +367,12 @@
         <h2 class="title is-3 has-text-centered">Supplementary Results</h2>
 
         <!-- HDR robustness -->
-        <div id="hdr" class="supp-subsection">
-          <h3 class="title is-4">HDR Robustness</h3>
+        <details id="hdr" class="supp-subsection supp-details">
+          <summary class="supp-summary">
+            <span class="supp-chevron" aria-hidden="true"></span>
+            <h3 class="title is-4">HDR Robustness</h3>
+            <span class="supp-hint" aria-hidden="true"></span>
+          </summary>
           <div class="split is-stretch">
             <div class="split-main split-fill">
               <p class="section-lead">
@@ -442,12 +441,16 @@
               </figcaption>
             </figure>
           </div>
-        </div>
+        </details>
         <!-- End HDR robustness -->
 
         <!-- Design space search -->
-        <div id="search" class="supp-subsection">
-          <h3 class="title is-4">Design Space Search</h3>
+        <details id="search" class="supp-subsection supp-details">
+          <summary class="supp-summary">
+            <span class="supp-chevron" aria-hidden="true"></span>
+            <h3 class="title is-4">Design Space Search</h3>
+            <span class="supp-hint" aria-hidden="true"></span>
+          </summary>
           <div class="content has-text-justified">
             <p>
               SuperLitE is the outcome of a search over the MCTS formulation, the backbone
@@ -500,7 +503,7 @@
           <div class="table-container">
             <div id="search-legend"></div>
           </div>
-        </div>
+        </details>
         <!-- End design space search -->
       </div>
     </div>
