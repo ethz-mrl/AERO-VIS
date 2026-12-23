@@ -138,17 +138,40 @@
                   </a>
                 </span>
 
-                <!-- Github link -->
-                <span class="link-block">
-                  <!-- <a href="https://github.com/ethz-mrl/OKVIS2-X" target="_blank"
-                  class="external-link button is-normal is-rounded is-dark"> -->
-                  <a class="external-link button is-normal is-rounded is-static">
-                    <span class="icon">
-                      <i class="fab fa-github"></i>
-                    </span>
-                    <span>Code coming soon...</span>
-                  </a>
-                </span>
+                <!-- Github links: one button, the menu lists the three repositories -->
+                <div class="dropdown code-dropdown">
+                  <div class="dropdown-trigger">
+                    <button type="button" class="button is-normal is-rounded is-dark"
+                    aria-expanded="false" aria-controls="code-menu">
+                      <span class="icon">
+                        <i class="fab fa-github"></i>
+                      </span>
+                      <span>Code</span>
+                      <span class="icon is-small code-caret">
+                        <i class="fas fa-angle-down"></i>
+                      </span>
+                    </button>
+                  </div>
+                  <div class="dropdown-menu" id="code-menu">
+                    <div class="dropdown-content">
+                      <a href="https://github.com/ethz-mrl/OKVIS2-X/blob/main/README-events.md" target="_blank"
+                      class="dropdown-item">
+                        <span class="repo-name">AERO-VIS</span>
+                        <span class="repo-desc">Full SLAM system, integrated in OKVIS2-X</span>
+                      </a>
+                      <a href="https://github.com/ethz-mrl/superevent-runtime" target="_blank"
+                      class="dropdown-item">
+                        <span class="repo-name">superevent-runtime</span>
+                        <span class="repo-desc">C++ inference library for SuperEvent</span>
+                      </a>
+                      <a href="https://github.com/ethz-mrl/SuperEvent" target="_blank"
+                      class="dropdown-item">
+                        <span class="repo-name">SuperEvent</span>
+                        <span class="repo-desc">Training &amp; evaluation (Python)</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -533,10 +556,14 @@
           </button>
         </div>
         <pre id="bibtex-code"><code>@article{burkhardt2026aerovis,
-    title={{AERO-VIS}: Asynchronous Event-based Real-time Onboard Visual-Inertial {SLAM}},
-    author={Burkhardt, Yannick and Barbas Laina, Sebasti\'an and Boche, Simon and Frei{\ss}muth, Leonard and Leutenegger, Stefan},
-    journal={IEEE Robotics and Automation Letters},
-    year={2026}
+  title={{AERO-VIS}: Asynchronous Event-based Real-time Onboard Visual-Inertial {SLAM}},
+  author={Burkhardt, Yannick and Barbas Laina, Sebasti\'an and Boche, Simon and Frei{\ss}muth, Leonard and Leutenegger, Stefan},
+  journal={IEEE Robotics and Automation Letters},
+  year={2026},
+  volume={11},
+  number={10},
+  pages={11689-11696},
+  doi={10.1109/LRA.2026.3726392}
 }</code></pre>
       </div>
   </section>
@@ -585,6 +612,54 @@
         }, 1600);
       });
     }
+  </script>
+
+  <script>
+    // "Code" dropdown in the hero: opens on click, closes on an outside click,
+    // a repository click, or Escape.
+    (function () {
+      const dropdown = document.querySelector(".code-dropdown");
+      const trigger = dropdown.querySelector(".dropdown-trigger .button");
+      const menu = dropdown.querySelector(".dropdown-menu");
+      const isOpen = () => dropdown.classList.contains("is-active");
+
+      function setOpen(open) {
+        dropdown.classList.toggle("is-active", open);
+        trigger.setAttribute("aria-expanded", String(open));
+        if (open) keepInViewport();
+      }
+
+      // The menu is centred under the button. On a narrow window it is capped
+      // to the viewport, and since the button can sit near the screen edge,
+      // shifted back inside a 16px margin. clientWidth excludes the scrollbar,
+      // which a CSS 100vw cap would not.
+      function keepInViewport() {
+        const edge = 16;
+        const width = document.documentElement.clientWidth;
+        menu.style.maxWidth = width - 2 * edge + "px";
+        menu.style.setProperty("--menu-shift", "0px");
+        const rect = menu.getBoundingClientRect();
+        let shift = 0;
+        if (rect.left < edge) shift = edge - rect.left;
+        else if (rect.right > width - edge) shift = width - edge - rect.right;
+        menu.style.setProperty("--menu-shift", shift + "px");
+      }
+
+      trigger.addEventListener("click", () => setOpen(!isOpen()));
+      menu.addEventListener("click", () => setOpen(false));
+      document.addEventListener("click", (ev) => {
+        if (isOpen() && !dropdown.contains(ev.target)) setOpen(false);
+      });
+      document.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape" && isOpen()) {
+          setOpen(false);
+          trigger.focus();
+        }
+      });
+      window.addEventListener("resize", () => {
+        if (isOpen()) keepInViewport();
+      });
+    })();
   </script>
 
   <script>

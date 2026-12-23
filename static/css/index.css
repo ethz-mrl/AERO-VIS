@@ -201,6 +201,55 @@ body {
 
 
 /* ---------------------------------------------------------------------------
+   Code dropdown in the hero
+   ---------------------------------------------------------------------------
+   One "Code" button whose menu lists the three repositories. Bulma hangs the
+   menu off the button's left edge; here it is centred under the button, and
+   the page script sets --menu-shift when that would cross the screen edge. */
+
+.code-dropdown .dropdown-trigger .button {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.code-caret {
+  transition: transform 0.15s ease;
+}
+
+.code-dropdown.is-active .code-caret {
+  transform: rotate(180deg);
+}
+
+.code-dropdown .dropdown-menu {
+  left: 50%;
+  width: 21rem;
+  transform: translateX(calc(-50% + var(--menu-shift, 0px)));
+}
+
+.code-dropdown .dropdown-content {
+  text-align: left;
+}
+
+/* Bulma keeps dropdown items on one line; let them wrap once the menu is
+   narrowed to the viewport. */
+.code-dropdown .dropdown-item {
+  padding: 0.55rem 1rem;
+  white-space: normal;
+}
+
+.code-dropdown .repo-name {
+  display: block;
+  font-weight: 600;
+}
+
+.code-dropdown .repo-desc {
+  display: block;
+  font-size: 0.8rem;
+  color: #7a7a7a;
+}
+
+
+/* ---------------------------------------------------------------------------
    Layout: one content width for the whole page
    ---------------------------------------------------------------------------
    Every section body is `container is-max-desktop`, which Bulma resolves to
